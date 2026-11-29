@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESTO DIRGANTARA — Manajemen Karyawan</title>
+<style>
+:root{--bg:#101114;--panel:#191b20;--panel2:#202329;--gold:#d8b45a;--gold2:#f0d58a;--text:#f4f2eb;--muted:#a8a8ad;--line:#303239;--green:#5fc58b;--red:#ef7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background:#141519;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:1.5px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px}
+.wrap{max-width:1200px;margin:26px auto;padding:0 18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:600}
+button:hover,.btn:hover{border-color:var(--gold);color:var(--gold2)}button.primary{background:var(--gold);color:#171717;border-color:var(--gold)}button.danger{color:var(--red)}
+.tab.active{background:var(--gold);color:#171717;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:15px}
+.metric{font-size:25px;font-weight:800;color:var(--gold2);margin-top:5px}.label{color:var(--muted);font-size:13px}
+h2{font-size:21px;margin:0 0 15px}h3{font-size:16px;margin:0 0 12px;color:var(--gold2)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1;margin-bottom:10px}
+label{font-size:12px;color:var(--muted)}input,select{background:#111216;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px;width:100%;min-height:40px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--gold2);font-weight:700}td{color:#e8e7e2}.tablewrap{overflow:auto}
+.badge{padding:4px 8px;border-radius:20px;background:#333;color:var(--muted);font-size:11px}.approved{background:#183b2b;color:var(--green)}.pending{background:#493b1c;color:var(--gold2)}
+.note{font-size:12px;color:var(--muted)}.hidden{display:none}.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{color:var(--muted);padding:20px;text-align:center}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}header{position:static}}@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:20px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">RESTO <span>DIRGANTARA</span></div><div class="sub">Sistem Laporan Kerja & Penggajian</div></div><div class="sub">Versi rancangan awal</div></header>
+<div class="wrap">
+<nav class="tabs">
+<button class="tab active" data-tab="dashboard">Dashboard</button>
+<button class="tab" data-tab="employees">Karyawan</button>
+<button class="tab" data-tab="attendance">Laporan Jam Kerja</button>
+<button class="tab" data-tab="payroll">Rekap Gaji & Bonus</button>
+<button class="tab" data-tab="settings">Pengaturan</button>
+</nav>
+<section id="dashboard" class="page">
+<h2>Dashboard</h2>
+<div class="grid">
+<div class="card"><div class="label">Total Karyawan</div><div class="metric" id="mEmployees">0</div></div>
+<div class="card"><div class="label">Jam Kerja Disetujui</div><div class="metric" id="mHours">0 jam</div></div>
+<div class="card"><div class="label">Total Bonus Mingguan</div><div class="metric" id="mBonus">Rp0</div></div>
+<div class="card"><div class="label">Estimasi Total Gaji</div><div class="metric" id="mSalary">Rp0</div></div>
+</div>
+<div class="card"><h3>Ringkasan Sistem</h3><p class="note">Tarif awal: Magang Rp5.000/jam, Junior Rp6.428/jam, Senior Rp7.857/jam. Tarif Manager dapat diatur admin. Target bonus 21 jam/minggu dengan bonus Rp40.000.</p><p class="note">Catatan: laporan jam kerja harus disetujui admin sebelum masuk perhitungan gaji.</p></div>
+</section>
+<section id="employees" class="page hidden">
+<h2>Data Karyawan</h2>
+<div class="card"><h3>Tambah / Ubah Karyawan</h3><form id="employeeForm"><input type="hidden" id="empId"><div class="row">
+<div class="field"><label>Nama karyawan</label><input id="empName" required placeholder="Nama lengkap"></div>
+<div class="field"><label>Jabatan</label><select id="empRole"><option>Magang</option><option>Junior</option><option>Senior</option><option>Manager</option></select></div>
+<div class="field"><label>Tarif khusus per jam (opsional)</label><input id="empRate" type="number" min="0" placeholder="Kosong = ikut tarif jabatan"></div>
+</div><div class="actions"><button class="primary" type="submit">Simpan Karyawan</button><button type="button" id="resetEmp">Kosongkan</button></div></form></div>
+<div class="card"><h3>Daftar Karyawan</h3><div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>Tarif/Jam</th><th>Aksi</th></tr></thead><tbody id="employeeRows"></tbody></table></div></div>
+</section>
+<section id="attendance" class="page hidden">
+<h2>Laporan Jam Kerja</h2>
+<div class="card"><h3>Input Laporan</h3><form id="shiftForm"><div class="row">
+<div class="field"><label>Karyawan</label><select id="shiftEmployee" required></select></div>
+<div class="field"><label>Tanggal</label><input id="shiftDate" type="date" required></div>
+<div class="field"><label>Jam mulai</label><input id="shiftStart" type="time" required></div>
+<div class="field"><label>Jam selesai</label><input id="shiftEnd" type="time" required></div>
+</div><button class="primary" type="submit">Kirim Laporan</button></form><p class="note">Durasi dihitung otomatis. Untuk sementara, input laporan dilakukan melalui perangkat yang membuka file ini.</p></div>
+<div class="card"><h3>Daftar Laporan</h3><div class="row"><div class="field"><label>Filter minggu (tanggal awal)</label><input id="weekStart" type="date"></div><button id="thisWeek">Minggu Ini</button></div><div class="tablewrap"><table><thead><tr><th>Karyawan</th><th>Tanggal</th><th>Waktu</th><th>Durasi</th><th>Status</th><th>Aksi Admin</th></tr></thead><tbody id="shiftRows"></tbody></table></div></div>
+</section>
+<section id="payroll" class="page hidden">
+<h2>Rekap Gaji & Bonus</h2>
+<div class="card"><div class="row"><div class="field"><label>Minggu mulai</label><input id="payWeek" type="date"></div><button id="calcPayroll" class="primary">Hitung Rekap</button><button id="exportCsv">Ekspor CSV</button></div><p class="note">Bonus Rp40.000 diberikan jika total jam kerja yang disetujui mencapai target mingguan. Bonus tambahan dan potongan dapat dimasukkan per karyawan.</p></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>Karyawan</th><th>Jabatan</th><th>Jam Disetujui</th><th>Tarif/Jam</th><th>Gaji Pokok</th><th>Bonus</th><th>Potongan</th><th>Total</th></tr></thead><tbody id="payRows"></tbody></table></div></div>
+<div class="card"><h3>Penyesuaian Bonus & Potongan</h3><div class="row"><div class="field"><label>Karyawan</label><select id="adjustEmployee"></select></div><div class="field"><label>Bonus tambahan (Rp)</label><input id="extraBonus" type="number" min="0" value="0"></div><div class="field"><label>Potongan (Rp)</label><input id="deduction" type="number" min="0" value="0"></div></div><button id="saveAdjustment" class="primary">Simpan Penyesuaian</button></div>
+</section>
+<section id="settings" class="page hidden">
+<h2>Pengaturan Admin</h2>
+<div class="card"><h3>Tarif Gaji per Jabatan</h3><form id="settingsForm"><div class="grid">
+<div class="field"><label>Magang (Rp/jam)</label><input id="rateMagang" type="number" min="0"></div>
+<div class="field"><label>Junior (Rp/jam)</label><input id="rateJunior" type="number" min="0"></div>
+<div class="field"><label>Senior (Rp/jam)</label><input id="rateSenior" type="number" min="0"></div>
+<div class="field"><label>Manager (Rp/jam)</label><input id="rateManager" type="number" min="0" placeholder="Atur nominal"></div>
+</div><div class="row"><div class="field"><label>Target jam kerja per minggu</label><input id="targetHours" type="number" min="0" step="0.5"></div><div class="field"><label>Bonus jika target tercapai (Rp)</label><input id="weeklyBonus" type="number" min="0"></div></div><button class="primary" type="submit">Simpan Pengaturan</button></form></div>
+<div class="card"><h3>Data Perangkat</h3><p class="note">Data rancangan ini tersimpan di penyimpanan browser pada perangkat yang digunakan. Gunakan tombol berikut untuk mengunduh cadangan data sebelum berpindah perangkat.</p><button id="backup">Unduh Cadangan JSON</button><button id="resetAll" class="danger">Reset Semua Data</button></div>
+</section>
+</div>
+<script>
+const defaults={rates:{Magang:5000,Junior:6428,Senior:7857,Manager:0},target:21,bonus:40000,employees:[],shifts:[],adjustments:{}};
+let db=JSON.parse(localStorage.getItem('rdg_data')||'null')||defaults;
+const $=id=>document.getElementById(id), rupiah=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID');
+function save(){localStorage.setItem('rdg_data',JSON.stringify(db));render()}
+function duration(s,e){let [sh,sm]=s.split(':').map(Number),[eh,em]=e.split(':').map(Number);let mins=eh*60+em-(sh*60+sm);if(mins<=0)mins+=1440;return mins/60}
+function weekStart(date){let d=new Date(date+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10)}
+function addDays(date,n){let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function selectedWeek(){return $('weekStart').value||weekStart(new Date().toISOString().slice(0,10))}
+function shiftsFor(empId,start){let end=addDays(start,7);return db.shifts.filter(s=>s.empId===empId&&s.date>=start&&s.date<end&&s.approved)}
+function employeeRate(e){return e.rate!==null&&e.rate!==undefined&&e.rate!==''?Number(e.rate):Number(db.rates[e.role]||0)}
+function render(){
+$('mEmployees').textContent=db.employees.length;
+let start=weekStart(new Date().toISOString().slice(0,10));
+let approved=db.shifts.filter(s=>s.approved&&s.date>=start&&s.date<addDays(start,7));
+let hrs=approved.reduce((a,s)=>a+s.hours,0);
+let total=0,b=0;
+db.employees.forEach(e=>{let h=shiftsFor(e.id,start).reduce((a,s)=>a+s.hours,0),adj=db.adjustments[e.id]||{bonus:0,deduction:0};let bonus=(h>=db.target?db.bonus:0)+Number(adj.bonus||0);b+=bonus;total+=h*employeeRate(e)+bonus-Number(adj.deduction||0)});
+$('mHours').textContent=hrs.toFixed(2)+' jam';$('mBonus').textContent=rupiah(b);$('mSalary').textContent=rupiah(total);
+$('employeeRows').innerHTML=db.employees.map(e=>`<tr><td>${esc(e.name)}</td><td>${e.role}</td><td>${rupiah(employeeRate(e))}</td><td><div class="actions"><button onclick="editEmp('${e.id}')">Edit</button><button class="danger" onclick="delEmp('${e.id}')">Hapus</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada karyawan.</td></tr>';
+let opts=db.employees.map(e=>`<option value="${e.id}">${esc(e.name)} — ${e.role}</option>`).join('');
+$('shiftEmployee').innerHTML=opts;$('adjustEmployee').innerHTML=opts;
+let ws=selectedWeek(),we=addDays(ws,7);
+$('shiftRows').innerHTML=db.shifts.filter(s=>s.date>=ws&&s.date<we).sort((a,b)=>a.date.localeCompare(b.date)).map(s=>{let e=db.employees.find(x=>x.id===s.empId);return `<tr><td>${e?esc(e.name):'Karyawan dihapus'}</td><td>${s.date}</td><td>${s.start}–${s.end}</td><td>${s.hours.toFixed(2)} jam</td><td><span class="badge ${s.approved?'approved':'pending'}">${s.approved?'Disetujui':'Menunggu'}</span></td><td><div class="actions">${s.approved?'<span class="note">—</span>':`<button onclick="approve('${s.id}')">Setujui</button>`}<button class="danger" onclick="delShift('${s.id}')">Hapus</button></div></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">Belum ada laporan pada minggu ini.</td></tr>';
+$('rateMagang').value=db.rates.Magang;$('rateJunior').value=db.rates.Junior;$('rateSenior').value=db.rates.Senior;$('rateManager').value=db.rates.Manager;$('targetHours').value=db.target;$('weeklyBonus').value=db.bonus;
+renderPayroll();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderPayroll(){
+let start=$('payWeek').value||weekStart(new Date().toISOString().slice(0,10));$('payWeek').value=start;
+$('payRows').innerHTML=db.employees.map(e=>{let h=shiftsFor(e.id,start).reduce((a,s)=>a+s.hours,0),rate=employeeRate(e),adj=db.adjustments[e.id]||{bonus:0,deduction:0},bonus=(h>=db.target?db.bonus:0)+Number(adj.bonus||0),ded=Number(adj.deduction||0),base=h*rate;return `<tr><td>${esc(e.name)}</td><td>${e.role}</td><td>${h.toFixed(2)}</td><td>${rupiah(rate)}</td><td>${rupiah(base)}</td><td>${rupiah(bonus)}</td><td>${rupiah(ded)}</td><td><b>${rupiah(base+bonus-ded)}</b></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Tambahkan karyawan untuk melihat rekap.</td></tr>';
+}
+function editEmp(id){let e=db.employees.find(x=>x.id===id);if(!e)return;$('empId').value=e.id;$('empName').value=e.name;$('empRole').value=e.role;$('empRate').value=e.rate??'';document.querySelector('[data-tab="employees"]').click()}
+function delEmp(id){if(confirm('Hapus karyawan ini? Laporan lama tetap tersimpan.')){db.employees=db.employees.filter(e=>e.id!==id);save()}}
+function approve(id){let s=db.shifts.find(x=>x.id===id);if(s){s.approved=true;save()}}
+function delShift(id){if(confirm('Hapus laporan ini?')){db.shifts=db.shifts.filter(s=>s.id!==id);save()}}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));b.classList.add('active');$(b.dataset.tab).classList.remove('hidden');if(b.dataset.tab==='payroll')renderPayroll()}));
+$('employeeForm').addEventListener('submit',e=>{e.preventDefault();let id=$('empId').value||crypto.randomUUID(),old=db.employees.find(x=>x.id===id);let rate=$('empRate').value;let obj={id,name:$('empName').value.trim(),role:$('empRole').value,rate:rate===''?null:Number(rate)};if(old)Object.assign(old,obj);else db.employees.push(obj);$('employeeForm').reset();$('empId').value='';save()});
+$('resetEmp').onclick=()=>{$('employeeForm').reset();$('empId').value=''};
+$('shiftForm').addEventListener('submit',e=>{e.preventDefault();if(!db.employees.length)return alert('Tambahkan karyawan terlebih dahulu.');let start=$('shiftStart').value,end=$('shiftEnd').value;db.shifts.push({id:crypto.randomUUID(),empId:$('shiftEmployee').value,date:$('shiftDate').value,start,end,hours:duration(start,end),approved:false});$('shiftForm').reset();save()});
+$('weekStart').value=weekStart(new Date().toISOString().slice(0,10));$('payWeek').value=$('weekStart').value;
+$('weekStart').onchange=render;$('thisWeek').onclick=()=>{$('weekStart').value=weekStart(new Date().toISOString().slice(0,10));render()};
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();db.rates={Magang:Number($('rateMagang').value),Junior:Number($('rateJunior').value),Senior:Number($('rateSenior').value),Manager:Number($('rateManager').value)};db.target=Number($('targetHours').value);db.bonus=Number($('weeklyBonus').value);save();alert('Pengaturan berhasil disimpan.')});
+$('calcPayroll').onclick=renderPayroll;$('payWeek').onchange=renderPayroll;
+$('saveAdjustment').onclick=()=>{let id=$('adjustEmployee').value;if(!id)return alert('Pilih karyawan.');db.adjustments[id]={bonus:Number($('extraBonus').value||0),deduction:Number($('deduction').value||0)};save();alert('Penyesuaian tersimpan.')};
+$('exportCsv').onclick=()=>{let start=$('payWeek').value||weekStart(new Date().toISOString().slice(0,10));let rows=[['Nama','Jabatan','Jam Disetujui','Tarif/Jam','Gaji Pokok','Bonus','Potongan','Total']];db.employees.forEach(e=>{let h=shiftsFor(e.id,start).reduce((a,s)=>a+s.hours,0),r=employeeRate(e),a=db.adjustments[e.id]||{bonus:0,deduction:0},b=(h>=db.target?db.bonus:0)+Number(a.bonus||0),d=Number(a.deduction||0),base=h*r;rows.push([e.name,e.role,h.toFixed(2),r,base,b,d,base+b-d])});let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download(csv,'rekap-gaji-resto-dirgantara.csv','text/csv')};
+$('backup').onclick=()=>download(JSON.stringify(db,null,2),'cadangan-resto-dirgantara.json','application/json');
+function download(data,name,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('resetAll').onclick=()=>{if(confirm('Yakin reset seluruh data? Tindakan ini tidak dapat dibatalkan.')){localStorage.removeItem('rdg_data');db=JSON.parse(JSON.stringify(defaults));save()}}
+render();
+</script>
+</body></html>
