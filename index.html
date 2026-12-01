@@ -33,7 +33,7 @@ header{padding:17px 5%;border-bottom:1px solid #e9e5ee;display:flex;justify-cont
 <section id="settings" class="page hidden"><h2>Pengaturan Penggajian</h2><div class="card"><form id="settingsForm"><div class="grid"><div class="field"><label>Magang (Rp/jam)</label><input id="rateMagang" type="number" min="0" required></div><div class="field"><label>Junior (Rp/jam)</label><input id="rateJunior" type="number" min="0" required></div><div class="field"><label>Senior (Rp/jam)</label><input id="rateSenior" type="number" min="0" required></div><div class="field"><label>Manager (Rp/jam)</label><input id="rateManager" type="number" min="0" required></div></div><div class="row"><div class="field"><label>Target tebus paket per minggu</label><input id="targetPackages" type="number" min="1" step="1" value="50" required></div><div class="field"><label>Bonus per paket (Rp)</label><input id="bonusPerPackage" type="number" min="0" step="100" value="500" required></div></div><p class="note">Bonus diberikan jika anggota mencapai minimal target paket. Jika target tercapai, seluruh paket minggu itu dihitung × bonus per paket.</p><button class="primary">Simpan Pengaturan</button></form><div id="settingsMsg" class="msg"></div></div></section>
 
 <section id="accounts" class="page hidden"><h2>🔐 Kelola Akun</h2>
-<div class="card"><p class="note">Panel ini hanya dapat diakses Admin. Perubahan kata sandi, nama, dan Gmail dilakukan per akun. Demi menjaga riwayat duty dan penggajian, tombol hapus akan menonaktifkan akses login tanpa menghapus riwayat transaksi.</p>
+<div class="card"><p class="note">Panel ini hanya dapat diakses Admin. Perubahan nama, email, dan kata sandi dilakukan per akun. Hapus Permanen akan menghapus akun login dan seluruh riwayat milik karyawan yang dipilih. Tindakan ini tidak dapat dibatalkan.</p>
 <div class="row"><div class="field"><label>Cari nama atau Gmail</label><input id="accountSearch" type="search" placeholder="Cari akun..."></div><button id="refreshAccounts" type="button">Muat Ulang</button></div>
 <div class="tablewrap"><table><thead><tr><th>Nama Akun</th><th>Gmail</th><th>Jabatan</th><th>Status</th><th>Kelola</th></tr></thead><tbody id="accountRows"></tbody></table></div><div id="accountMsg" class="msg" aria-live="polite"></div></div>
 <div class="card hidden" id="accountEditor"><h3 id="accountEditorTitle">Ubah Akun</h3><form id="accountEditForm">
@@ -180,7 +180,7 @@ async function loadAccounts(){
 function renderAccounts(){
  const q=($('accountSearch').value||'').toLowerCase();
  const list=authAccounts.filter(a=>(a.nama||'').toLowerCase().includes(q)||(a.email||'').toLowerCase().includes(q));
- $('accountRows').innerHTML=list.map(a=>`<tr><td><b>${esc(a.nama||'Tanpa nama')}</b></td><td>${esc(a.email||'—')}</td><td>${esc(a.jabatan||'—')}</td><td><span class="account-status ${a.disabled?'disabled':''}">${a.disabled?'Nonaktif':'Aktif'}</span></td><td><div class="account-actions"><button type="button" onclick="editAccount('${a.id}')">Ubah</button><button type="button" class="danger" onclick="disableAccount('${a.id}')">${a.disabled?'Nonaktif':'Hapus'}</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Akun tidak ditemukan.</td></tr>';
+ $('accountRows').innerHTML=list.map(a=>`<tr><td><b>${esc(a.nama||'Tanpa nama')}</b></td><td>${esc(a.email||'—')}</td><td>${esc(a.jabatan||'—')}</td><td><span class="account-status ${a.disabled?'disabled':''}">${a.disabled?'Nonaktif':'Aktif'}</span></td><td><div class="account-actions"><button type="button" onclick="editAccount('${a.id}')">Ubah</button><button type="button" class="danger" onclick="deleteAccountPermanently('${a.id}')">Hapus Permanen</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Akun tidak ditemukan.</td></tr>';
 }
 window.editAccount=function(id){
  if(profile?.role!=='admin')return;
@@ -211,6 +211,22 @@ window.disableAccount=async function(id){
  if(!confirm('Nonaktifkan akses login '+(a.nama||a.email)+'? Riwayat duty, tebus paket, dan penggajian tetap disimpan.'))return;
  try{await invokeAccount({action:'disable',user_id:id});$('accountMsg').textContent='Akses login akun berhasil dinonaktifkan. Riwayat tetap tersimpan.';await loadAccounts()}
  catch(err){$('accountMsg').textContent='Gagal: '+err.message}
+};
+
+
+window.deleteAccountPermanently=async function(id){
+ if(profile?.role!=='admin')return;
+ const a=authAccounts.find(x=>x.id===id);if(!a)return;
+ if(id===me.id){alert('Admin tidak dapat menghapus akun sendiri.');return}
+ if(a.role==='admin'){alert('Akun Admin tidak dapat dihapus melalui fitur ini.');return}
+ const name=a.nama||a.email||'akun ini';
+ const first=confirm('PERINGATAN: Hapus permanen akun '+name+' beserta seluruh riwayat duty, penggajian, penyesuaian, dan penukaran paket miliknya? Data karyawan lain tetap dipertahankan. Tindakan ini TIDAK DAPAT DIBATALKAN.');
+ if(!first)return;
+ const second=prompt('Untuk konfirmasi akhir, ketik HAPUS PERMANEN');
+ if(second!=='HAPUS PERMANEN'){alert('Konfirmasi tidak cocok. Tidak ada data yang dihapus.');return}
+ $('accountMsg').textContent='Menghapus akun dan riwayat miliknya secara permanen...';
+ try{const result=await invokeAccount({action:'delete_permanently',user_id:id});$('accountMsg').textContent=result.message||'Akun berhasil dihapus permanen.';await loadAccounts();await loadAll()}
+ catch(err){$('accountMsg').textContent='Gagal menghapus: '+err.message}
 };
 
 $('rDate').value=new Date().toISOString().slice(0,10);sb.auth.getSession().then(({data})=>{if(data.session)boot()});
