@@ -38,7 +38,25 @@ table{color:#f3e5ca!important}th,td{border-bottom:1px solid #4e391d!important}th
 .account-status{background:#153c28!important;color:#a8edc3!important}.account-status.disabled{background:#421c1d!important;color:#ffc5c5!important}
 @media(max-width:760px){.wrap{padding:0 10px!important;margin:12px auto!important}.tabs{gap:5px!important;padding:6px!important}.tabs button{font-size:12px!important;padding:9px 12px!important}.hero{min-height:205px!important;padding:23px 18px!important;background-position:center!important}.grid{gap:9px!important}.card{padding:14px!important}.menu-grid{gap:9px!important}.menu-tile{border-radius:17px!important;min-height:125px!important}.day-grid{gap:7px!important}}
 @media(max-width:450px){.hero-title{font-size:24px!important}.hero-sub{max-width:90%;font-size:11px!important}.metric{font-size:19px!important}.tabs button{font-size:11px!important;padding:8px 10px!important}.pkg-choice{padding:9px!important}.pkg-choice img{width:72px!important;height:66px!important}}
+/* RESTORE LOGIN V9 - KEEP DASHBOARD V10 */
+#loginView.card {
+  background:
+    linear-gradient(90deg,rgba(5,4,3,.06) 0%,rgba(5,4,3,.12) 48%,rgba(5,4,3,.88) 69%,#090806 100%),
+    url('login-desktop.png') center/cover no-repeat !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:34px clamp(20px,5vw,80px) !important;
+}
 
+@media(max-width:760px) {
+  #loginView.card {
+    background:
+      linear-gradient(180deg,rgba(5,4,3,.04) 0%,rgba(5,4,3,.10) 42%,rgba(5,4,3,.86) 61%,#090806 100%),
+      url('login-mobile.png') center top/cover no-repeat !important;
+    padding:24px 16px 30px !important;
+  }
+}
+ 
 </style></head>
 <body class="login-mode">
 <header><div><div class="brand">RESTO <span>DIRGANTARA</span></div><div class="sub">Sistem Laporan Kerja & Penggajian</div></div><div class="right"><span id="who" class="small"></span><button id="logout" class="hidden">Keluar</button></div></header>
