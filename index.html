@@ -495,11 +495,12 @@ body:has(#appView:not(.hidden)) #appView .pkg-total {
 
 /* JAPANESE MANGA BACKGROUND */
 body:has(#appView:not(.hidden)) {
-  background: #fff0f6 !important;
+  background-color: #fff0f6 !important;
   background-image:
-    radial-gradient(circle at 85% 10%, #ffc5dc 0 100px, transparent 102px),
-    radial-gradient(circle at 10% 45%, #ffe0ec 0 90px, transparent 92px),
-    linear-gradient(135deg, #fff7fb, #ffeaf3, #fffafd) !important;
+    url("./background-jepang-mobile-portrait.png") !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
