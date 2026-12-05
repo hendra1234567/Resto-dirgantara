@@ -294,4 +294,56 @@ window.deleteAccountPermanently=async function(id){
 };
 
 $('rDate').value=new Date().toISOString().slice(0,10);sb.auth.getSession().then(({data})=>{if(data.session)boot()});
-</script></body></html>
+</script>
+<style id="manga-ui-resto">
+/* MANGA UI RESTO DIRGANTARA */
+body:has(#appView:not(.hidden)) {
+  background: #fff0f6 !important;
+  color: #302334 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView {
+  background: #fff0f6 !important;
+  color: #302334 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .card {
+  background: #fffafd !important;
+  color: #302334 !important;
+  border: 2px solid #302334 !important;
+  border-radius: 18px !important;
+  box-shadow: 4px 4px 0 #e9a4c4 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView h2,
+body:has(#appView:not(.hidden)) #appView h3 {
+  color: #a82e68 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .metric {
+  color: #d64083 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView button {
+  border: 2px solid #302334 !important;
+  border-radius: 12px !important;
+  box-shadow: 2px 2px 0 #e9a4c4 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView button.primary {
+  background: #d64083 !important;
+  color: white !important;
+}
+
+body:has(#appView:not(.hidden)) #appView input,
+body:has(#appView:not(.hidden)) #appView select,
+body:has(#appView:not(.hidden)) #appView textarea {
+  border: 2px solid #d99ab9 !important;
+  border-radius: 12px !important;
+}
+
+body:has(#appView:not(.hidden)) #appView table th {
+  color: #b52f70 !important;
+}
+</style>
+</body></html>
