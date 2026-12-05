@@ -296,54 +296,200 @@ window.deleteAccountPermanently=async function(id){
 $('rDate').value=new Date().toISOString().slice(0,10);sb.auth.getSession().then(({data})=>{if(data.session)boot()});
 </script>
 <style id="manga-ui-resto">
-/* MANGA UI RESTO DIRGANTARA */
+/* JAPANESE SAKURA - RESTO DIRGANTARA */
 body:has(#appView:not(.hidden)) {
-  background: #fff0f6 !important;
-  color: #302334 !important;
+  background:
+    radial-gradient(circle at 10% 10%, #ffd9e9 0, transparent 25%),
+    radial-gradient(circle at 90% 20%, #ffe5ef 0, transparent 28%),
+    linear-gradient(135deg,#fff7fb,#ffeaf3,#fffafd) !important;
+  color:#241b25 !important;
+}
+
+body:has(#appView:not(.hidden)) > header {
+  background:rgba(255,250,253,.96) !important;
+  border-bottom:2px solid #f5bfd7 !important;
+  color:#241b25 !important;
+}
+
+body:has(#appView:not(.hidden)) .brand {
+  color:#211923 !important;
+}
+body:has(#appView:not(.hidden)) .brand span {
+  color:#e64d91 !important;
 }
 
 body:has(#appView:not(.hidden)) #appView {
-  background: #fff0f6 !important;
-  color: #302334 !important;
+  color:#241b25 !important;
 }
 
 body:has(#appView:not(.hidden)) #appView .card {
-  background: #fffafd !important;
-  color: #302334 !important;
-  border: 2px solid #302334 !important;
-  border-radius: 18px !important;
-  box-shadow: 4px 4px 0 #e9a4c4 !important;
+  background:rgba(255,255,255,.94) !important;
+  color:#241b25 !important;
+  border:1.5px solid #f4bfd7 !important;
+  border-radius:20px !important;
+  box-shadow:0 6px 20px rgba(220,90,145,.10) !important;
 }
 
 body:has(#appView:not(.hidden)) #appView h2,
 body:has(#appView:not(.hidden)) #appView h3 {
-  color: #a82e68 !important;
+  color:#29202a !important;
 }
 
 body:has(#appView:not(.hidden)) #appView .metric {
-  color: #d64083 !important;
+  color:#e0448b !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .small,
+body:has(#appView:not(.hidden)) #appView .note {
+  color:#81717e !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .tabs {
+  background:#fff7fb !important;
+  border:1px solid #f3c5da !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .tab {
+  color:#302431 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .tab.active {
+  background:#e94d91 !important;
+  color:white !important;
 }
 
 body:has(#appView:not(.hidden)) #appView button {
-  border: 2px solid #302334 !important;
-  border-radius: 12px !important;
-  box-shadow: 2px 2px 0 #e9a4c4 !important;
+  background:#fff0f7 !important;
+  color:#302431 !important;
+  border:1px solid #efb4d0 !important;
+  border-radius:13px !important;
+  box-shadow:0 3px 8px #e9a4c425 !important;
 }
 
 body:has(#appView:not(.hidden)) #appView button.primary {
-  background: #d64083 !important;
-  color: white !important;
+  background:linear-gradient(120deg,#f06aa7,#dc3984) !important;
+  color:white !important;
+  border-color:#dc3984 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView button.danger {
+  background:#fff0f2 !important;
+  color:#c43b59 !important;
 }
 
 body:has(#appView:not(.hidden)) #appView input,
 body:has(#appView:not(.hidden)) #appView select,
 body:has(#appView:not(.hidden)) #appView textarea {
-  border: 2px solid #d99ab9 !important;
-  border-radius: 12px !important;
+  background:#fffafd !important;
+  color:#29202a !important;
+  border:1px solid #eeb4d0 !important;
 }
 
-body:has(#appView:not(.hidden)) #appView table th {
-  color: #b52f70 !important;
+body:has(#appView:not(.hidden)) #appView label {
+  color:#66515f !important;
+}
+
+body:has(#appView:not(.hidden)) #appView table {
+  color:#29202a !important;
+}
+
+body:has(#appView:not(.hidden)) #appView th {
+  color:#d63880 !important;
+  background:#fff0f7 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView td {
+  border-bottom:1px solid #f5dce8 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .badge {
+  background:#ffe5f0 !important;
+  color:#c52e73 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .approved {
+  background:#e3f7eb !important;
+  color:#23794e !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .hero {
+  background:
+    radial-gradient(circle at 90% 15%,#ffc5df 0,transparent 35%),
+    linear-gradient(120deg,#fff0f7,#f7c5dc,#fffafd) !important;
+  color:#29202a !important;
+  border:1px solid #efaacb !important;
+  box-shadow:0 7px 20px #e9a4c430 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .hero-title,
+body:has(#appView:not(.hidden)) #appView .hero-kicker {
+  color:#d93680 !important;
+  text-shadow:none !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .hero-sub {
+  color:#493744 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .hero-pill {
+  background:#ffffffc9 !important;
+  color:#d93680 !important;
+  border:1px solid #efb4d0 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .menu-tile,
+body:has(#appView:not(.hidden)) #appView .tile-sky,
+body:has(#appView:not(.hidden)) #appView .tile-mint,
+body:has(#appView:not(.hidden)) #appView .tile-lav,
+body:has(#appView:not(.hidden)) #appView .tile-peach,
+body:has(#appView:not(.hidden)) #appView .tile-pink,
+body:has(#appView:not(.hidden)) #appView .tile-cream,
+body:has(#appView:not(.hidden)) #appView .tile-teal,
+body:has(#appView:not(.hidden)) #appView .tile-rose {
+  background:linear-gradient(145deg,#fffafd,#ffeaf3) !important;
+  color:#29202a !important;
+  border:1px solid #f1bad4 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .menu-tile small {
+  color:#806c7a !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .tile-footer {
+  background:#fff0f7 !important;
+  color:#9a4770 !important;
+  border:1px solid #f3c5da !important;
+}
+
+/* Paket */
+body:has(#appView:not(.hidden)) #appView .pkg-shell,
+body:has(#appView:not(.hidden)) #appView .pkg-choice,
+body:has(#appView:not(.hidden)) #appView .pkg-summary,
+body:has(#appView:not(.hidden)) #appView .pkg-admin-prices {
+  background:#fffafd !important;
+  border-color:#efb4d0 !important;
+  color:#29202a !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .pkg-head h3,
+body:has(#appView:not(.hidden)) #appView .pkg-choice h4 {
+  color:#d93680 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .pkg-summary h4 {
+  background:linear-gradient(100deg,#f06aa7,#dc3984) !important;
+  color:white !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .pkg-total {
+  background:#ffe5f0 !important;
+  color:#c52e73 !important;
+}
+
+@media(max-width:760px) {
+  body:has(#appView:not(.hidden)) #appView .card {
+    border-radius:16px !important;
+  }
 }
 </style>
 </body></html>
