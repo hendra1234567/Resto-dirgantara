@@ -540,5 +540,21 @@ body:has(#appView:not(.hidden)) #appView::before {
   color: #d64083;
   font-weight: bold;
 }
+<style id="background-jepang-mobile">
+@media screen and (max-width: 760px) {
+  body:has(#appView:not(.hidden)) {
+    background-image:
+      url("./background-jepang-mobile-portrait.png") !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  body:has(#appView:not(.hidden)) #appView {
+    background: transparent !important;
+  }
+}
+  
 </style>
 </body></html>
