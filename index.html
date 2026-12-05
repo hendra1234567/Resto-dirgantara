@@ -492,26 +492,45 @@ body:has(#appView:not(.hidden)) #appView .pkg-total {
   }
 }
 <style id="manga-japan-background">
+
+/* JAPANESE MANGA BACKGROUND */
 body:has(#appView:not(.hidden)) {
   background: #fff0f6 !important;
   background-image:
-    radial-gradient(circle at 90% 10%, #ffd2e4 0 100px, transparent 102px),
-    radial-gradient(circle at 10% 35%, #ffe0ec 0 80px, transparent 82px),
-    linear-gradient(135deg,#fff7fb,#ffeaf3,#fffafd) !important;
+    radial-gradient(circle at 85% 10%, #ffc5dc 0 100px, transparent 102px),
+    radial-gradient(circle at 10% 45%, #ffe0ec 0 90px, transparent 92px),
+    linear-gradient(135deg, #fff7fb, #ffeaf3, #fffafd) !important;
   background-attachment: fixed !important;
 }
 
+/* AREA UTAMA */
 body:has(#appView:not(.hidden)) #appView {
-  background: transparent !important;
-  color: #302334 !important;
+  background: #fff0f6 !important;
+  background-image: none !important;
+  min-height: 100vh;
 }
 
+/* PEMBUNGKUS DASHBOARD */
+body:has(#appView:not(.hidden)) #appView > div,
+body:has(#appView:not(.hidden)) #appView main,
+body:has(#appView:not(.hidden)) #appView section,
+body:has(#appView:not(.hidden)) #appView article,
+body:has(#appView:not(.hidden)) #appView .container,
+body:has(#appView:not(.hidden)) #appView .content,
+body:has(#appView:not(.hidden)) #appView .tab-content {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+  
+/* KARTU TETAP PUTIH PINK */
 body:has(#appView:not(.hidden)) #appView .card {
   background: #fffafd !important;
   border: 2px solid #e9a4c4 !important;
+  border-radius: 20px !important;
   box-shadow: 4px 4px 0 #f2c1d7 !important;
 }
-
+  
+/* HIASAN SAKURA */
 body:has(#appView:not(.hidden)) #appView::before {
   content: "🌸 SAKURA • RESTO DIRGANTARA • 桜 🌸";
   display: block;
