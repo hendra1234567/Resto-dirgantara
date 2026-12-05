@@ -491,5 +491,34 @@ body:has(#appView:not(.hidden)) #appView .pkg-total {
     border-radius:16px !important;
   }
 }
+<style id="manga-japan-background">
+body:has(#appView:not(.hidden)) {
+  background: #fff0f6 !important;
+  background-image:
+    radial-gradient(circle at 90% 10%, #ffd2e4 0 100px, transparent 102px),
+    radial-gradient(circle at 10% 35%, #ffe0ec 0 80px, transparent 82px),
+    linear-gradient(135deg,#fff7fb,#ffeaf3,#fffafd) !important;
+  background-attachment: fixed !important;
+}
+
+body:has(#appView:not(.hidden)) #appView {
+  background: transparent !important;
+  color: #302334 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView .card {
+  background: #fffafd !important;
+  border: 2px solid #e9a4c4 !important;
+  box-shadow: 4px 4px 0 #f2c1d7 !important;
+}
+
+body:has(#appView:not(.hidden)) #appView::before {
+  content: "🌸 SAKURA • RESTO DIRGANTARA • 桜 🌸";
+  display: block;
+  text-align: center;
+  padding: 15px 5px;
+  color: #d64083;
+  font-weight: bold;
+}
 </style>
 </body></html>
